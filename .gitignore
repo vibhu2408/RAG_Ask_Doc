@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.local/
+.DS_Store
+*.pyc
+*.pyo
+*.pyd
+backend/.env
+backend/app.db
+backend/chroma/
+backend/uploads/
+frontend/.env.local
+node_modules/
+.next/
