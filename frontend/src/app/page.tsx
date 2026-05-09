@@ -12,8 +12,8 @@ export default async function HomePage() {
     <AppShell>
       <DashboardHero documents={documents} />
 
-      <div className="content-grid">
-        <div className="stack">
+      <div className="dashboard-layout">
+        <div className="dashboard-overview-grid">
           <section className="panel">
             <div className="panel-header">
               <div>
@@ -62,18 +62,18 @@ export default async function HomePage() {
             </div>
           </section>
 
-          <section className="panel">
-            <div className="panel-header">
-              <div>
-                <span className="eyebrow">Indexed library</span>
-                <h3 className="panel-title">Latest backend knowledge assets</h3>
-              </div>
-            </div>
-            <DocumentLibrary documents={documents} />
-          </section>
+          <ProductionChecklist />
         </div>
 
-        <ProductionChecklist />
+        <section className="panel">
+          <div className="panel-header">
+            <div>
+              <span className="eyebrow">Indexed library</span>
+              <h3 className="panel-title">Latest backend knowledge assets</h3>
+            </div>
+          </div>
+          <DocumentLibrary documents={documents} />
+        </section>
       </div>
     </AppShell>
   );

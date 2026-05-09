@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { UserMenu } from "@/components/user-menu";
 
 const navItems = [
   { href: "/", label: "Overview", hint: "Live" },
   { href: "/documents", label: "Documents", hint: "Upload" },
-  { href: "/chat", label: "Chat", hint: "RAG" }
+  { href: "/chat", label: "Chat", hint: "RAG" },
+  { href: "/settings", label: "Settings", hint: "Profile" }
 ];
 
 export function Sidebar() {
@@ -60,6 +62,8 @@ export function Sidebar() {
           Built to demonstrate ingestion, retrieval quality, grounded answers, and full-stack product thinking.
         </p>
       </div>
+
+      <UserMenu />
     </aside>
   );
 }

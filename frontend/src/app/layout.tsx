@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { getServerSession } from "next-auth";
 import { IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
+import { SessionProvider } from "@/components/session-provider";
+import { authOptions } from "@/lib/auth";
 import "./globals.css";
 
 const bodyFont = IBM_Plex_Sans({
@@ -20,15 +23,17 @@ export const metadata: Metadata = {
     "Production-style RAG frontend for uploading documents, indexing knowledge, and asking grounded questions."
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await getServerSession(authOptions);
+
   return (
     <html lang="en">
       <body className={`${bodyFont.variable} ${displayFont.variable}`}>
-        {children}
+        <SessionProvider session={session}>{children}</SessionProvider>
       </body>
     </html>
   );
